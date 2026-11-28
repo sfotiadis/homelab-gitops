@@ -37,6 +37,13 @@ configMapGenerator:
     options:
       labels:
         grafana_dashboard: "1"
+  - name: vexr-dashboard
+    namespace: monitoring
+    files:
+      - vexr.json=dashboards/vexr.json
+    options:
+      labels:
+        grafana_dashboard: "1"
   - name: flux-kube-state-metrics-config
     namespace: monitoring
     files:
