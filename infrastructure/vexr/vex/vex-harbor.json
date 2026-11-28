@@ -1,0 +1,2213 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://crulabs.io/vex/harbor-curl",
+  "author": "Platform Team",
+  "timestamp": "2026-11-28T18:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "BDSA-2026-37183"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "BDSA-2026-37211"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "BDSA-2026-37215"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "BDSA-2026-37222"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "BDSA-2026-37245"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "BDSA-2026-37247"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "BDSA-2026-37251"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "BDSA-2026-37255"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-107928"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-107929"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-86410"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-86412"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-86413"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-86414"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-86415"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-87861"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-87862"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-87863"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-87865"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-87866"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-92386"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-92387"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-92388"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-92389"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-92390"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-92391"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-92392"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-94265"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-94266"
+      },
+      "products": [
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-core:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.4",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.15.5",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        },
+        {
+          "@id": "docker.io/goharbor/harbor-portal:v2.16.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:rpm/photon/curl"
+            },
+            {
+              "@id": "pkg:rpm/photon/curl-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "curl and libcurl are never executed in harbor-core and harbor-portal: harbor_core only links libc, nginx does not link libcurl and loads no modules, the entrypoint scripts do not call curl, and the image HEALTHCHECK (curl) is ignored by Kubernetes, which uses httpGet probes. Only tdnf and systemd helpers link libcurl and they are not run."
+    }
+  ]
+}
