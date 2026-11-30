@@ -78,6 +78,18 @@
         },
         "refresh": 2,
         "sort": 1
+      },
+      {
+        "name": "cve",
+        "label": "CVE lookup",
+        "type": "textbox",
+        "query": "",
+        "current": {
+          "text": "",
+          "value": ""
+        },
+        "hide": 0,
+        "description": "e.g. CVE-2026-92392; not affected by the namespace filter"
       }
     ]
   },
@@ -622,7 +634,7 @@
     {
       "type": "row",
       "id": 10,
-      "title": "Trend",
+      "title": "CVE lookup",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -633,8 +645,297 @@
       "panels": []
     },
     {
-      "type": "timeseries",
+      "type": "table",
       "id": 11,
+      "title": "Where is $cve? (Trivy)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "description": "All workloads whose image contains the CVE, regardless of priority or VEX. Trivy only reports HIGH/CRITICAL here; for other severities search the SBOM reports with kubectl. Images are rescanned at most every 24h.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 6
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (namespace, resource_kind, resource_name, container_name, resource, installed_version, fixed_version, image_repository, image_tag, severity) (trivy_vulnerability_id{vuln_id=\"$cve\"})",
+          "refId": "A",
+          "legendFormat": "__auto",
+          "instant": true,
+          "range": false,
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Value": true
+            },
+            "indexByName": {
+              "namespace": 0,
+              "resource_kind": 1,
+              "resource_name": 2,
+              "container_name": 3,
+              "resource": 4,
+              "installed_version": 5,
+              "fixed_version": 6,
+              "severity": 7,
+              "image_repository": 8,
+              "image_tag": 9
+            },
+            "renameByName": {
+              "namespace": "Namespace",
+              "resource_kind": "Kind",
+              "resource_name": "Resource",
+              "container_name": "Container",
+              "resource": "Package",
+              "installed_version": "Installed",
+              "fixed_version": "Fixed in",
+              "severity": "Severity",
+              "image_repository": "Image",
+              "image_tag": "Tag"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "filterable": true,
+            "cellOptions": {
+              "type": "auto"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Fixed in"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "": {
+                        "text": "no fix",
+                        "color": "red",
+                        "index": 0
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    },
+    {
+      "type": "table",
+      "id": 12,
+      "title": "Does $cve affect us? (vexr)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "description": "vexr priority per affected workload (P1\u2013P3). A workload that appears on the left but not here is P4 or suppressed by VEX/exception: kubectl get vas -n <namespace> -o yaml",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 6
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (namespace, workload, container, package, installed_version, priority, exposure, exploitation, kev) (vexr_finding{cve=\"$cve\"})",
+          "refId": "A",
+          "legendFormat": "__auto",
+          "instant": true,
+          "range": false,
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Value": true
+            },
+            "indexByName": {
+              "priority": 0,
+              "namespace": 1,
+              "workload": 2,
+              "container": 3,
+              "package": 4,
+              "installed_version": 5,
+              "exposure": 6,
+              "exploitation": 7,
+              "kev": 8
+            },
+            "renameByName": {
+              "priority": "Priority",
+              "namespace": "Namespace",
+              "workload": "Workload",
+              "container": "Container",
+              "package": "Package",
+              "installed_version": "Installed",
+              "exposure": "Exposure",
+              "exploitation": "Exploitation",
+              "kev": "KEV"
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "Priority",
+                "desc": false
+              }
+            ]
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "filterable": true,
+            "cellOptions": {
+              "type": "auto"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Priority"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "P1": {
+                        "color": "red",
+                        "index": 0
+                      },
+                      "P2": {
+                        "color": "orange",
+                        "index": 1
+                      },
+                      "P3": {
+                        "color": "yellow",
+                        "index": 2
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "KEV"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "true": {
+                        "text": "yes",
+                        "color": "red",
+                        "index": 0
+                      },
+                      "false": {
+                        "text": "no",
+                        "color": "text",
+                        "index": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    },
+    {
+      "type": "row",
+      "id": 13,
+      "title": "Trend",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 14
+      },
+      "panels": []
+    },
+    {
+      "type": "timeseries",
+      "id": 14,
       "title": "Actionable findings (P1/P2)",
       "description": "Drops when a fix is rolled out or a VEX statement takes effect. Unlike the alerts there is no for/keep_firing_for delay.",
       "datasource": {
@@ -645,7 +946,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 6
+        "y": 15
       },
       "targets": [
         {
@@ -733,7 +1034,7 @@
     },
     {
       "type": "timeseries",
-      "id": 12,
+      "id": 15,
       "title": "Backlog (P3/P4) and VEX suppressions",
       "description": "",
       "datasource": {
@@ -744,7 +1045,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 6
+        "y": 15
       },
       "targets": [
         {
@@ -858,7 +1159,7 @@
     },
     {
       "type": "state-timeline",
-      "id": 13,
+      "id": 16,
       "title": "P1/P2 finding history",
       "description": "One lane per finding. The bar ends when the finding disappears (fixed, workload removed or suppressed by VEX). Zoom out to see older fixes.",
       "datasource": {
@@ -869,7 +1170,7 @@
         "h": 9,
         "w": 24,
         "x": 0,
-        "y": 14
+        "y": 23
       },
       "targets": [
         {
@@ -951,20 +1252,20 @@
     },
     {
       "type": "row",
-      "id": 14,
+      "id": 17,
       "title": "Actionable findings",
       "collapsed": false,
       "gridPos": {
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 23
+        "y": 32
       },
       "panels": []
     },
     {
       "type": "table",
-      "id": 15,
+      "id": 18,
       "title": "Open P1/P2 findings",
       "datasource": {
         "type": "prometheus",
@@ -975,7 +1276,7 @@
         "h": 10,
         "w": 24,
         "x": 0,
-        "y": 24
+        "y": 33
       },
       "targets": [
         {
@@ -1245,7 +1546,7 @@
     },
     {
       "type": "table",
-      "id": 16,
+      "id": 19,
       "title": "Workloads",
       "datasource": {
         "type": "prometheus",
@@ -1256,7 +1557,7 @@
         "h": 10,
         "w": 24,
         "x": 0,
-        "y": 34
+        "y": 43
       },
       "targets": [
         {
@@ -1588,20 +1889,20 @@
     },
     {
       "type": "row",
-      "id": 17,
+      "id": 20,
       "title": "Exposure and data quality",
       "collapsed": false,
       "gridPos": {
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 44
+        "y": 53
       },
       "panels": []
     },
     {
       "type": "bargauge",
-      "id": 18,
+      "id": 21,
       "title": "Workloads by exposure",
       "datasource": {
         "type": "prometheus",
@@ -1612,7 +1913,7 @@
         "h": 7,
         "w": 8,
         "x": 0,
-        "y": 45
+        "y": 54
       },
       "targets": [
         {
@@ -1653,7 +1954,7 @@
     },
     {
       "type": "timeseries",
-      "id": 19,
+      "id": 22,
       "title": "Suppressed by VEX per workload",
       "description": "A step up shows when a VEX statement took effect.",
       "datasource": {
@@ -1664,7 +1965,7 @@
         "h": 7,
         "w": 8,
         "x": 8,
-        "y": 45
+        "y": 54
       },
       "targets": [
         {
@@ -1721,7 +2022,7 @@
     },
     {
       "type": "timeseries",
-      "id": 20,
+      "id": 23,
       "title": "Findings without exploitation data",
       "description": "No KEV/EPSS/SSVC data available, so the priority relies on severity alone (e.g. vendor IDs like BDSA-*).",
       "datasource": {
@@ -1732,7 +2033,7 @@
         "h": 7,
         "w": 8,
         "x": 16,
-        "y": 45
+        "y": 54
       },
       "targets": [
         {
@@ -1789,19 +2090,19 @@
     },
     {
       "type": "row",
-      "id": 32,
+      "id": 35,
       "title": "vexr operations",
       "collapsed": true,
       "gridPos": {
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 52
+        "y": 61
       },
       "panels": [
         {
           "type": "stat",
-          "id": 21,
+          "id": 24,
           "title": "Leader",
           "description": "",
           "datasource": {
@@ -1812,7 +2113,7 @@
             "h": 4,
             "w": 3,
             "x": 0,
-            "y": 53
+            "y": 62
           },
           "targets": [
             {
@@ -1884,7 +2185,7 @@
         },
         {
           "type": "stat",
-          "id": 22,
+          "id": 25,
           "title": "Hubble",
           "description": "",
           "datasource": {
@@ -1895,7 +2196,7 @@
             "h": 4,
             "w": 3,
             "x": 3,
-            "y": 53
+            "y": 62
           },
           "targets": [
             {
@@ -1967,7 +2268,7 @@
         },
         {
           "type": "stat",
-          "id": 23,
+          "id": 26,
           "title": "Unscanned containers",
           "description": "Containers without a Trivy VulnerabilityReport.",
           "datasource": {
@@ -1978,7 +2279,7 @@
             "h": 4,
             "w": 3,
             "x": 6,
-            "y": 53
+            "y": 62
           },
           "targets": [
             {
@@ -2034,7 +2335,7 @@
         },
         {
           "type": "stat",
-          "id": 24,
+          "id": 27,
           "title": "Pending CVE lookups",
           "description": "",
           "datasource": {
@@ -2045,7 +2346,7 @@
             "h": 4,
             "w": 3,
             "x": 9,
-            "y": 53
+            "y": 62
           },
           "targets": [
             {
@@ -2101,7 +2402,7 @@
         },
         {
           "type": "stat",
-          "id": 25,
+          "id": 28,
           "title": "Dropped finding series",
           "description": "metrics.maxFindingSeries reached; some findings are not exported.",
           "datasource": {
@@ -2112,7 +2413,7 @@
             "h": 4,
             "w": 3,
             "x": 12,
-            "y": 53
+            "y": 62
           },
           "targets": [
             {
@@ -2168,7 +2469,7 @@
         },
         {
           "type": "stat",
-          "id": 26,
+          "id": 29,
           "title": "Report errors",
           "description": "",
           "datasource": {
@@ -2179,7 +2480,7 @@
             "h": 4,
             "w": 3,
             "x": 15,
-            "y": 53
+            "y": 62
           },
           "targets": [
             {
@@ -2235,7 +2536,7 @@
         },
         {
           "type": "stat",
-          "id": 27,
+          "id": 30,
           "title": "Active reports",
           "description": "",
           "datasource": {
@@ -2246,7 +2547,7 @@
             "h": 4,
             "w": 3,
             "x": 18,
-            "y": 53
+            "y": 62
           },
           "targets": [
             {
@@ -2298,7 +2599,7 @@
         },
         {
           "type": "stat",
-          "id": 28,
+          "id": 31,
           "title": "Version",
           "description": "",
           "datasource": {
@@ -2309,7 +2610,7 @@
             "h": 4,
             "w": 3,
             "x": 21,
-            "y": 53
+            "y": 62
           },
           "targets": [
             {
@@ -2361,7 +2662,7 @@
         },
         {
           "type": "table",
-          "id": 29,
+          "id": 32,
           "title": "Feeds",
           "datasource": {
             "type": "prometheus",
@@ -2371,7 +2672,7 @@
             "h": 7,
             "w": 8,
             "x": 0,
-            "y": 57
+            "y": 66
           },
           "targets": [
             {
@@ -2550,7 +2851,7 @@
         },
         {
           "type": "timeseries",
-          "id": 30,
+          "id": 33,
           "title": "Evaluation duration",
           "description": "",
           "datasource": {
@@ -2561,7 +2862,7 @@
             "h": 7,
             "w": 8,
             "x": 8,
-            "y": 57
+            "y": 66
           },
           "targets": [
             {
@@ -2618,7 +2919,7 @@
         },
         {
           "type": "timeseries",
-          "id": 31,
+          "id": 34,
           "title": "Reports by state",
           "description": "",
           "datasource": {
@@ -2629,7 +2930,7 @@
             "h": 7,
             "w": 8,
             "x": 16,
-            "y": 57
+            "y": 66
           },
           "targets": [
             {

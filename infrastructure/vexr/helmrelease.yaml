@@ -27,6 +27,8 @@ spec:
     config:
       hubble:
         enabled: true
+      metrics:
+        findingPriorities: [P1, P2, P3]
       exposure:
         gateways:
           mode: private
