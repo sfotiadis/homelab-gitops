@@ -12,7 +12,6 @@ configMapGenerator:
   - name: vex-harbor
     files:
       - vex-harbor.json
-  # TODO: uncomment after presentation
-  # - name: vex-loki-gateway
-  #   files:
-  #     - vex-loki-gateway.json
+  - name: vex-loki-gateway
+    files:
+      - vex-loki-gateway.json

@@ -1,9 +1,10 @@
 {
   "@context": "https://openvex.dev/ns/v0.2.0",
-  "@id": "https://crulabs.io/vex/loki-gateway-nginx-1.31.7",
-  "author": "Platform Team",
-  "timestamp": "2026-11-28T14:00:00Z",
-  "version": 1,
+  "@id": "urn:uuid:757f27ea-f38d-4848-9e30-964fd60f2c5d",
+  "author": "Spiro",
+  "timestamp": "2026-12-08T14:28:25Z",
+  "version": 2,
+  "tooling": "kubectl-vexr",
   "statements": [
     {
       "vulnerability": {
@@ -11,17 +12,18 @@
       },
       "products": [
         {
-          "@id": "docker.io/nginxinc/nginx-unprivileged:1.31.7-alpine",
+          "@id": "pkg:oci/nginx-unprivileged?repository_url=docker.io/nginxinc/nginx-unprivileged&tag=1.31.7-alpine",
           "subcomponents": [
             {
-              "@id": "pkg:apk/alpine/libxslt"
+              "@id": "libxslt"
             }
           ]
         }
       ],
       "status": "not_affected",
       "justification": "vulnerable_code_not_in_execute_path",
-      "impact_statement": "libxslt is only used by ngx_http_xslt_filter_module, which is not loaded (no load_module in the loki-gateway nginx.conf)."
+      "impact_statement": "libxslt is only required by nginx-module-xslt, a dynamic module that the loki-gateway nginx configuration does not load (no load_module directive). No component in the container processes XML or XSLT. Verified at runtime: libxslt is not mapped into the nginx master process (/proc/1/maps). The KEV listing refers to exploitation via Chromium, which is not present in this image.",
+      "timestamp": "2026-12-08T14:28:25Z"
     },
     {
       "vulnerability": {
@@ -29,17 +31,19 @@
       },
       "products": [
         {
-          "@id": "docker.io/nginxinc/nginx-unprivileged:1.31.7-alpine",
+          "@id": "pkg:oci/nginx-unprivileged?repository_url=docker.io/nginxinc/nginx-unprivileged&tag=1.31.7-alpine",
           "subcomponents": [
             {
-              "@id": "pkg:apk/alpine/brotli-libs"
+              "@id": "brotli-libs"
             }
           ]
         }
       ],
       "status": "not_affected",
       "justification": "vulnerable_code_not_in_execute_path",
-      "impact_statement": "brotli-libs is only used by freetype (image_filter module, not loaded) and libcurl (curl binary, not used by nginx). nginx does not link brotli."
+      "impact_statement": "brotli-libs is only pulled in as a dependency of libcurl (curl binary) and freetype (used by nginx-module-image-filter via libgd). nginx itself does not link against brotli, the image-filter module is not loaded (no load_module directive), and curl is never invoked in the loki-gateway container. Verified at runtime: libbrotli is not mapped into the nginx master process (/proc/1/maps).",
+      "timestamp": "2026-12-08T14:30:16Z"
     }
-  ]
+  ],
+  "last_updated": "2026-12-08T14:30:16Z"
 }
