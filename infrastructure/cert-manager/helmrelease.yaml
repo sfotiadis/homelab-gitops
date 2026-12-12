@@ -5,10 +5,16 @@ metadata:
   namespace: cert-manager
 spec:
   interval: 5m
+  # stateless: roll back automatically when an upgrade (or its helm test) fails
   install:
     crds: Create
+    remediation:
+      retries: 3
   upgrade:
     crds: CreateReplace
+    remediation:
+      retries: 3
+      remediateLastFailure: true
   chart:
     spec:
       chart: cert-manager

@@ -7,6 +7,14 @@ spec:
   interval: 30m
   dependsOn:
     - name: kyverno
+  # stateless: roll back automatically when an upgrade (or its helm test) fails
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
+      remediateLastFailure: true
   chart:
     spec:
       chart: policy-reporter
