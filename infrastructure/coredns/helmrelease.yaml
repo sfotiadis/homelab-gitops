@@ -1,0 +1,109 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: coredns
+  namespace: kube-system
+  annotations:
+    # cluster DNS: never uninstall it because the HelmRelease was removed from git
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  interval: 30m
+  releaseName: coredns
+  chart:
+    spec:
+      chart: coredns
+      # image tag follows the chart's appVersion, so Renovate bumps both
+      version: 1.50.8
+      sourceRef:
+        kind: HelmRepository
+        name: coredns
+        namespace: flux-system
+  # Takes over the resources kubeadm created (Flux takes ownership by default).
+  # kubeadm must not manage the addon anymore: kubeadm-config has dns.disabled: true
+  values:
+    fullnameOverride: coredns
+    replicaCount: 2
+    priorityClassName: system-cluster-critical
+
+    # keep the kubeadm label and selectors: Deployment selectors are immutable
+    # and Cilium policies match k8s-app=kube-dns
+    k8sAppLabelOverride: kube-dns
+    deployment:
+      selector:
+        matchLabels:
+          k8s-app: kube-dns
+
+    service:
+      name: kube-dns
+      # fixed cluster DNS IP from the kubelet config
+      clusterIP: 10.2.0.10
+      selector:
+        k8s-app: kube-dns
+      annotations:
+        prometheus.io/port: "9153"
+        prometheus.io/scrape: "true"
+
+    resources:
+      limits:
+        cpu: null
+        memory: 170Mi
+      requests:
+        cpu: 100m
+        memory: 70Mi
+
+    podDisruptionBudget:
+      minAvailable: 1
+
+    tolerations:
+      - key: CriticalAddonsOnly
+        operator: Exists
+      - key: node-role.kubernetes.io/control-plane
+        effect: NoSchedule
+
+    affinity:
+      podAntiAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  k8s-app: kube-dns
+
+    servers:
+      - zones:
+          - zone: .
+            use_tcp: true
+        port: 53
+        plugins:
+          - name: errors
+          - name: health
+            configBlock: |-
+              lameduck 5s
+          - name: ready
+          - name: kubernetes
+            parameters: cluster.local in-addr.arpa ip6.arpa
+            configBlock: |-
+              pods insecure
+              fallthrough in-addr.arpa ip6.arpa
+              ttl 30
+          - name: hosts
+            configBlock: |-
+              10.0.2.30 gitea.crulabs.intern
+              10.0.2.30 keycloak.crulabs.intern
+              10.0.2.30 ceph.crulabs.intern
+              fallthrough
+          - name: prometheus
+            parameters: 0.0.0.0:9153
+          - name: forward
+            parameters: . 10.0.2.3 10.0.2.4 8.8.8.8
+            configBlock: |-
+              max_concurrent 1000
+          - name: cache
+            parameters: 30
+            configBlock: |-
+              disable success cluster.local
+              disable denial cluster.local
+          - name: loop
+          - name: reload
+          - name: loadbalance

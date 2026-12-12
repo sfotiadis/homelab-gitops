@@ -6,6 +6,7 @@ resources:
    - cert-manager
    - cilium
    - cloudnative-pg
+   - coredns
    - cluster-issuer
    - external-dns
    - flagger
