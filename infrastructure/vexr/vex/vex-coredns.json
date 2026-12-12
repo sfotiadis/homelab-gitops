@@ -1,0 +1,209 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "urn:uuid:4bf6c7f0-3cc7-42f1-b356-308ca55f6076",
+  "author": "sfotiadis",
+  "timestamp": "2026-12-12T18:34:57Z",
+  "version": 11,
+  "tooling": "kubectl-vexr",
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2023-28452"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/coredns?repository_url=docker.io/coredns/coredns",
+          "subcomponents": [
+            {
+              "@id": "github.com/coredns/coredns"
+            }
+          ]
+        }
+      ],
+      "status": "fixed",
+      "impact_statement": "Fixed in CoreDNS 1.14.7. The binary is built from tag v1.14.7 (vcs.revision 427fc80ed9ca), but its Go module version is the pseudo-version v0.0.0-20260819003913-427fc80ed9ca, which scanners compare as older than every release.",
+      "timestamp": "2026-12-12T18:34:57Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2025-47950"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/coredns?repository_url=docker.io/coredns/coredns",
+          "subcomponents": [
+            {
+              "@id": "github.com/coredns/coredns"
+            }
+          ]
+        }
+      ],
+      "status": "fixed",
+      "impact_statement": "Fixed in CoreDNS 1.14.7. The binary is built from tag v1.14.7 (vcs.revision 427fc80ed9ca), but its Go module version is the pseudo-version v0.0.0-20260819003913-427fc80ed9ca, which scanners compare as older than every release.",
+      "timestamp": "2026-12-12T18:34:57Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-26017"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/coredns?repository_url=docker.io/coredns/coredns",
+          "subcomponents": [
+            {
+              "@id": "github.com/coredns/coredns"
+            }
+          ]
+        }
+      ],
+      "status": "fixed",
+      "impact_statement": "Fixed in CoreDNS 1.14.7. The binary is built from tag v1.14.7 (vcs.revision 427fc80ed9ca), but its Go module version is the pseudo-version v0.0.0-20260819003913-427fc80ed9ca, which scanners compare as older than every release.",
+      "timestamp": "2026-12-12T18:34:57Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-26018"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/coredns?repository_url=docker.io/coredns/coredns",
+          "subcomponents": [
+            {
+              "@id": "github.com/coredns/coredns"
+            }
+          ]
+        }
+      ],
+      "status": "fixed",
+      "impact_statement": "Fixed in CoreDNS 1.14.7. The binary is built from tag v1.14.7 (vcs.revision 427fc80ed9ca), but its Go module version is the pseudo-version v0.0.0-20260819003913-427fc80ed9ca, which scanners compare as older than every release.",
+      "timestamp": "2026-12-12T18:34:57Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-32934"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/coredns?repository_url=docker.io/coredns/coredns",
+          "subcomponents": [
+            {
+              "@id": "github.com/coredns/coredns"
+            }
+          ]
+        }
+      ],
+      "status": "fixed",
+      "impact_statement": "Fixed in CoreDNS 1.14.7. The binary is built from tag v1.14.7 (vcs.revision 427fc80ed9ca), but its Go module version is the pseudo-version v0.0.0-20260819003913-427fc80ed9ca, which scanners compare as older than every release.",
+      "timestamp": "2026-12-12T18:34:57Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-32936"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/coredns?repository_url=docker.io/coredns/coredns",
+          "subcomponents": [
+            {
+              "@id": "github.com/coredns/coredns"
+            }
+          ]
+        }
+      ],
+      "status": "fixed",
+      "impact_statement": "Fixed in CoreDNS 1.14.7. The binary is built from tag v1.14.7 (vcs.revision 427fc80ed9ca), but its Go module version is the pseudo-version v0.0.0-20260819003913-427fc80ed9ca, which scanners compare as older than every release.",
+      "timestamp": "2026-12-12T18:34:57Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-33190"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/coredns?repository_url=docker.io/coredns/coredns",
+          "subcomponents": [
+            {
+              "@id": "github.com/coredns/coredns"
+            }
+          ]
+        }
+      ],
+      "status": "fixed",
+      "impact_statement": "Fixed in CoreDNS 1.14.7. The binary is built from tag v1.14.7 (vcs.revision 427fc80ed9ca), but its Go module version is the pseudo-version v0.0.0-20260819003913-427fc80ed9ca, which scanners compare as older than every release.",
+      "timestamp": "2026-12-12T18:34:57Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-33489"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/coredns?repository_url=docker.io/coredns/coredns",
+          "subcomponents": [
+            {
+              "@id": "github.com/coredns/coredns"
+            }
+          ]
+        }
+      ],
+      "status": "fixed",
+      "impact_statement": "Fixed in CoreDNS 1.14.7. The binary is built from tag v1.14.7 (vcs.revision 427fc80ed9ca), but its Go module version is the pseudo-version v0.0.0-20260819003913-427fc80ed9ca, which scanners compare as older than every release.",
+      "timestamp": "2026-12-12T18:34:57Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-35579"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/coredns?repository_url=docker.io/coredns/coredns",
+          "subcomponents": [
+            {
+              "@id": "github.com/coredns/coredns"
+            }
+          ]
+        }
+      ],
+      "status": "fixed",
+      "impact_statement": "Fixed in CoreDNS 1.14.7. The binary is built from tag v1.14.7 (vcs.revision 427fc80ed9ca), but its Go module version is the pseudo-version v0.0.0-20260819003913-427fc80ed9ca, which scanners compare as older than every release.",
+      "timestamp": "2026-12-12T18:34:57Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-82399"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/coredns?repository_url=docker.io/coredns/coredns",
+          "subcomponents": [
+            {
+              "@id": "github.com/coredns/coredns"
+            }
+          ]
+        }
+      ],
+      "status": "fixed",
+      "impact_statement": "Fixed in CoreDNS 1.14.7. The binary is built from tag v1.14.7 (vcs.revision 427fc80ed9ca), but its Go module version is the pseudo-version v0.0.0-20260819003913-427fc80ed9ca, which scanners compare as older than every release.",
+      "timestamp": "2026-12-12T18:34:57Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-86003"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/coredns?repository_url=docker.io/coredns/coredns",
+          "subcomponents": [
+            {
+              "@id": "github.com/coredns/coredns"
+            }
+          ]
+        }
+      ],
+      "status": "fixed",
+      "impact_statement": "Fixed in CoreDNS 1.14.7. The binary is built from tag v1.14.7 (vcs.revision 427fc80ed9ca), but its Go module version is the pseudo-version v0.0.0-20260819003913-427fc80ed9ca, which scanners compare as older than every release.",
+      "timestamp": "2026-12-12T18:34:57Z"
+    }
+  ],
+  "last_updated": "2026-12-12T18:34:57Z"
+}
