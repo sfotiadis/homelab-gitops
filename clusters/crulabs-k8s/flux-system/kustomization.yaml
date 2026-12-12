@@ -4,3 +4,23 @@ resources:
 - gotk-components.yaml
 - gotk-sync.yaml
 - sources
+patches:
+  # DefaultToRetryOnFailure: failed installs/upgrades are retried (default every
+  # 5m) instead of being rolled back or uninstalled, unless a HelmRelease sets
+  # its own strategy.
+  # CancelHealthCheckOnNewRevision: a new revision (e.g. a fix for a broken
+  # update) cancels the running health check instead of waiting for the timeout.
+  - patch: |
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --feature-gates=DefaultToRetryOnFailure=true,CancelHealthCheckOnNewRevision=true
+    target:
+      kind: Deployment
+      name: helm-controller
+  - patch: |
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --feature-gates=CancelHealthCheckOnNewRevision=true
+    target:
+      kind: Deployment
+      name: kustomize-controller
