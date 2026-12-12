@@ -26,6 +26,10 @@ data:
         '''SELECT create_hypertable('{{ .table }}', 'time', if_not_exists => TRUE)'''
       ]
 
+    # Health endpoint for Kubernetes probes
+    [[outputs.health]]
+      service_address = "http://:8080"
+
     [[inputs.http]]
       urls = ["${SHELLY_URL}"]
       interval = "10s"

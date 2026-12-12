@@ -20,6 +20,9 @@ metadata:
   namespace: shelly
 spec:
   interval: 5m
+  # run the chart's helm tests after every install/upgrade
+  test:
+    enable: true
   chartRef:
     kind: OCIRepository
     name: cnpg-cluster

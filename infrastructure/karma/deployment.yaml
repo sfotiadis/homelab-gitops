@@ -24,6 +24,19 @@ spec:
             - --config.file=/etc/karma/karma.yaml
           ports:
             - containerPort: 8080
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 20
+            failureThreshold: 3
           volumeMounts:
             - name: karma
               mountPath: /etc/karma

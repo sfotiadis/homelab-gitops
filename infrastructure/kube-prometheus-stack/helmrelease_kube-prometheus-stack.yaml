@@ -7,6 +7,9 @@ spec:
   interval: 5m
   dependsOn:
   - name: grafana-postgres
+  # run the chart's helm tests after every install/upgrade
+  test:
+    enable: true
   chart:
     spec:
       chart: kube-prometheus-stack

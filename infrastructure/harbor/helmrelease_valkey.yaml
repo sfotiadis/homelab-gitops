@@ -5,6 +5,9 @@ metadata:
   namespace: harbor
 spec:
   interval: 1h
+  # run the chart's helm tests after every install/upgrade
+  test:
+    enable: true
   chart:
     spec:
       chart: valkey

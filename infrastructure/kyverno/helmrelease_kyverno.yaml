@@ -5,6 +5,9 @@ metadata:
   namespace: kyverno
 spec:
   interval: 30m
+  # run the chart's helm tests after every install/upgrade
+  test:
+    enable: true
   chart:
     spec:
       chart: kyverno

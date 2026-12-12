@@ -24,3 +24,7 @@ data:
       token = "${INFLUXDB_TOKEN}"
       organization = "crulabs"
       bucket = "fritzbox"
+
+    # Health endpoint for Kubernetes probes
+    [[outputs.health]]
+      service_address = "http://:8080"

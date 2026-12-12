@@ -21,6 +21,21 @@ spec:
         - name: telegraf
           image: telegraf:1.40-alpine
           imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              name: health
+          readinessProbe:
+            httpGet:
+              path: /
+              port: health
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /
+              port: health
+            periodSeconds: 30
+            failureThreshold: 3
 
           envFrom:
             - secretRef:

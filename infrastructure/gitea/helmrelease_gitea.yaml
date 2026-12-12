@@ -11,6 +11,9 @@ spec:
       namespace: gitea
     - name: valkey
       namespace: gitea
+  # run the chart's helm tests after every install/upgrade
+  test:
+    enable: true
   chart:
     spec:
       chart: gitea
