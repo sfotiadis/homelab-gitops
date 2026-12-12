@@ -1,0 +1,49 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "urn:uuid:dc08bb21-7123-40c8-9928-3a1c7a0414f9",
+  "author": "sfotiadis",
+  "timestamp": "2026-12-08T15:14:01Z",
+  "version": 2,
+  "tooling": "kubectl-vexr",
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2026-111497"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/nginx-unprivileged@sha256%3Ab5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e?repository_url=docker.io/nginxinc/nginx-unprivileged",
+          "subcomponents": [
+            {
+              "@id": "brotli-libs"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "brotli-libs is only pulled in as a dependency of libcurl (curl binary) and freetype (used by nginx-module-image-filter via libgd). nginx itself does not link against brotli, the image-filter module is not loaded (no load_module directive), and curl is never invoked in the loki-gateway container. Verified at runtime: libbrotli is not mapped into the nginx master process (/proc/1/maps).",
+      "timestamp": "2026-12-08T15:14:01Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-125350"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/nginx-unprivileged@sha256%3Ab5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e?repository_url=docker.io/nginxinc/nginx-unprivileged",
+          "subcomponents": [
+            {
+              "@id": "libxslt"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "libxslt is only required by nginx-module-xslt, a dynamic module that the loki-gateway nginx configuration does not load (no load_module directive). No component in the container processes XML or XSLT. Verified at runtime: libxslt is not mapped into the nginx master process (/proc/1/maps). The KEV listing refers to exploitation via Chromium, which is not present in this image.",
+      "timestamp": "2026-12-08T15:14:01Z"
+    }
+  ],
+  "last_updated": "2026-12-08T15:14:01Z"
+}
