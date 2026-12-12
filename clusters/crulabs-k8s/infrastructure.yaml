@@ -10,6 +10,8 @@ spec:
     name: crulabs-k8s
   path: ./infrastructure
   prune: true
+  wait: true
+  timeout: 10m
   decryption:
     provider: sops
     secretRef:
