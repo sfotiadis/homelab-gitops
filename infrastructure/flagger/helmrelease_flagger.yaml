@@ -16,7 +16,6 @@ spec:
     crds: CreateReplace
     remediation:
       retries: 3
-      remediateLastFailure: true
   chartRef:
     kind: OCIRepository
     name: flagger

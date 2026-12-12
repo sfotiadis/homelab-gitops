@@ -15,7 +15,6 @@ spec:
   upgrade:
     remediation:
       retries: 3
-      remediateLastFailure: true
   chart:
     spec:
       chart: kyverno
