@@ -55,6 +55,11 @@
       "groupName": "rabbitmq cluster-operator"
     },
     {
+      "description": "Flux: CLI release (regenerates gotk-components) and controller images are released together and move in one PR",
+      "matchPackageNames": ["fluxcd/flux2", "/^ghcr\\.io/fluxcd/[a-z-]+-controller$/"],
+      "groupName": "flux"
+    },
+    {
       "description": "etcd-defrag: etcdctl must stay on the control plane's etcd minor (3.6); bump together with the cluster",
       "matchDepNames": ["registry.k8s.io/etcd"],
       "allowedVersions": "/^3\\.6\\./"
