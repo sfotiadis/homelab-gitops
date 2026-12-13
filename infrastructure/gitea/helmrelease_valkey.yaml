@@ -43,4 +43,4 @@ spec:
         image:
           registry: ghcr.io
           repository: oliver006/redis_exporter
-          tag: v1.99.0
+          tag: v1.100.0
