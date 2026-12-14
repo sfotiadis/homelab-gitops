@@ -13,7 +13,7 @@ spec:
     spec:
       chart: coredns
       # image tag follows the chart's appVersion, so Renovate bumps both
-      version: 1.50.8
+      version: 1.50.9
       sourceRef:
         kind: HelmRepository
         name: coredns
