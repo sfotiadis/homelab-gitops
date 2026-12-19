@@ -11,8 +11,9 @@
 ## Table of Contents
 
 - [Overview](#overview)
-- [Core Plaatform Components](#core-components)
+- [Core Platform Components](#core-platform-components)
 - [Repository Structure](#repository-structure)
+- [Architecture Decisions](#architecture-decisions)
 - [Related Projects](#related-projects)
 - [About](#about)
 - [Resources](#resources)
@@ -33,10 +34,13 @@ It implements a cloud-native platform stack including:
 - Centralized identity and access management with Keycloak
 - Kubernetes policy enforcement with Kyverno
 - Full observability stack for metrics, logs, dashboards, and alerts
-- Distributed storage with Rook-Ceph and Ceph CSI
+- Distributed storage with Rook-Ceph
 - PostgreSQL and TimescaleDB workloads managed through CloudNativePG
 - Multi-tenant workload isolation and network policies
 - Git-encrypted secrets using SOPS
+- Vulnerability scanning and exposure-aware prioritization
+- Automated dependency updates with Renovate
+- Scheduled cluster maintenance (etcd defragmentation)
 - Self-hosted Git and container registry infrastructure
 - Messaging and in-memory data services
 - Infrastructure and IoT telemetry collection
@@ -47,6 +51,7 @@ It implements a cloud-native platform stack including:
 |----------|--------|
 | Flux CD | GitOps continuous delivery and cluster reconciliation |
 | Kubernetes | Container orchestration platform |
+| CoreDNS | Cluster DNS |
 | Cilium | eBPF-based networking and network security |
 | Gateway API | Modern ingress and traffic management API |
 | Traefik | Gateway API controller |
@@ -56,14 +61,16 @@ It implements a cloud-native platform stack including:
 | Keycloak | Centralized identity and access management |
 | Kyverno | Kubernetes policy enforcement and validation |
 | Policy Reporter | Policy reporting and visibility |
+| Trivy Operator | Vulnerability and misconfiguration scanning |
+| vexr | Exposure-aware vulnerability prioritization with VEX |
 | CloudNativePG | PostgreSQL operator and database management |
+| Barman Cloud Plugin | Backup and recovery plugin for CloudNativePG |
 | Rook-Ceph | Distributed storage and S3-compatible object storage |
-| Ceph CSI Drivers | Ceph-backed persistent storage integration |
 | Local Path Provisioner | Local persistent volume provisioning |
 | Prometheus | Metrics collection and alerting |
 | Grafana | Metrics visualization and dashboards |
 | Loki | Log aggregation |
-| Promtail | Log collection for Loki |
+| Alloy | Log collection for Loki |
 | Telegraf | Infrastructure and IoT telemetry collection |
 | Flagger | Progressive delivery and canary deployments |
 | RabbitMQ | Message broker |
@@ -72,12 +79,22 @@ It implements a cloud-native platform stack including:
 | Gitea | Self-hosted Git service |
 | Homer | Homelab service dashboard |
 | Karma | Alert dashboard |
+| Renovate | Automated dependency updates |
 
 ## Repository Structure
 
 - `clusters/` – Flux bootstrap and cluster configuration
 - `infrastructure/` – Core platform components (networking, IAM, observability, storage, policies)
 - `tenants/` – Application workloads and namespaces
+- `docs/adr/` – Architecture Decision Records
+
+## Architecture Decisions
+
+Significant decisions are documented as [Architecture Decision Records](https://adr.github.io/), each in the repository of the layer it affects.
+
+| ADR | Decision | Layer |
+|-----|----------|-------|
+| [ADR-0001](docs/adr/0001-cloudnativepg-as-postgresql-standard.md) | CloudNativePG is the standard for PostgreSQL | Platform |
 
 ## Related Projects
 
