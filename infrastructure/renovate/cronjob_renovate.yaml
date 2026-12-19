@@ -34,7 +34,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: renovate
-              image: ghcr.io/renovatebot/renovate:45.43.2
+              image: ghcr.io/renovatebot/renovate:45.43.5
               env:
                 - name: RENOVATE_CONFIG_FILE
                   value: /etc/renovate/config.yaml
