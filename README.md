@@ -85,8 +85,9 @@ It implements a cloud-native platform stack including:
 ## Repository Structure
 
 - `clusters/` – Flux bootstrap and cluster configuration
-- `infrastructure/` – Core platform components (networking, IAM, observability, storage, policies)
-- `tenants/` – Application workloads and namespaces
+- `infrastructure/base/` – Core platform components (networking, IAM, observability, storage, policies)
+- `infrastructure/<cluster>/` – Per-cluster overlay: component selection, secrets and patches
+- `tenants/base/`, `tenants/<cluster>/` – Application workloads and namespaces, same pattern
 - `docs/adr/` – Architecture Decision Records
 
 ## Architecture Decisions

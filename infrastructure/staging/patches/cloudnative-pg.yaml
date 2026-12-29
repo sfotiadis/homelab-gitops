@@ -1,0 +1,14 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: cloudnative-pg
+  namespace: cnpg-system
+spec:
+  values:
+    replicaCount: 1
+    # No Prometheus and Grafana in staging yet
+    monitoring:
+      podMonitorEnabled: false
+      grafanaDashboard:
+        create: false

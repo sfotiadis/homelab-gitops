@@ -1,33 +1,7 @@
+---
+# Transitional: keeps the former Flux path working until the Flux Kustomization
+# points to the production overlay. Can be deleted afterwards.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-   - ca-download
-   - ceph
-   - cert-manager
-   - cilium
-   - cloudnative-pg
-   - coredns
-   - cluster-issuer
-   - external-dns
-   - flagger
-   - flux-operator
-   - gateway-api
-   - gitea
-   - harbor
-   - homer
-   - karma
-   - keycloak
-   - kube-prometheus-stack
-   - kyverno
-   - local-path-provisioner
-   - loki
-   - maintenance
-   - metallb
-   - rabbitmq
-   - renovate
-   - telegraf
-   - tenant-access
-   - test
-   - trivy-operator
-   - valkey-operator
-   - vexr
+  - production

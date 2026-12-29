@@ -1,4 +1,7 @@
 creation_rules:
+  - path_regex: (^|/)staging/.*\.enc\.yaml$
+    pgp: "5199B5F70619DA3130305662827209EBAAB957C4"
+    encrypted_regex: '^(data|stringData|addresses)$'
   - path_regex: .*\.enc\.yaml$
     pgp: "2F45BC42327907C5B833A93041413E5C18474DDB"
     encrypted_regex: '^(data|stringData|addresses)$'
