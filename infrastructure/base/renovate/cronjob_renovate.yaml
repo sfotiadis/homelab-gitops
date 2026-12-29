@@ -37,7 +37,12 @@ spec:
               image: ghcr.io/renovatebot/renovate:45.57.3
               env:
                 - name: RENOVATE_CONFIG_FILE
-                  value: /etc/renovate/config.yaml
+                  value: /etc/renovate/config.js
+                # lets config.js tell manual runs from scheduled ones
+                - name: JOB_NAME
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.labels['batch.kubernetes.io/job-name']
                 - name: RENOVATE_TOKEN
                   valueFrom:
                     secretKeyRef:

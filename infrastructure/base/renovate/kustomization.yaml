@@ -8,4 +8,4 @@ configMapGenerator:
   - name: renovate-config
     namespace: renovate
     files:
-      - config.yaml
+      - config.js

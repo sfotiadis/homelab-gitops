@@ -30,7 +30,10 @@ Workflow:
 
 Updates for components that only run in production have no staging test and are reviewed directly.
 
-If an update cannot wait, it can be requested in Renovate's Dependency Dashboard issue, for staging alone if needed.
+If an update cannot wait, there are two ways:
+
+- **Start the Renovate job by hand:** it ignores the schedule and opens or updates the pull requests of **both** stages on any day.
+- **Request a single update** in Renovate's Dependency Dashboard issue, for staging alone if needed.
 
 The schedule is in this repository's `renovate.json`. The Renovate job itself still runs hourly for the other repositories.
 
@@ -52,8 +55,9 @@ The schedule is in this repository's `renovate.json`. The Renovate job itself st
 
 - **The order is a convention.** Renovate does not check whether a version runs in staging.
 - **If production is not merged before the next Thursday,** the pull request can move to a newer version, which has to be tested in staging first.
+- **A manual run can move an open production pull request** to a version that has not been tested in staging yet.
 - **A pull request requested by hand** can contain a newer version than the one for the other stage. Compare them before merging.
-- **A missed run on Thursday** delays updates by a week, unless they are requested in the dashboard.
+- **A missed run on Thursday** delays updates by a week, unless Renovate is started by hand.
 - Very new releases can be proposed. Only Flux has a minimum age (7 days).
 
 ## When would I revisit this decision?
