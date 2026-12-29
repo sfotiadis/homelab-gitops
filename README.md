@@ -85,8 +85,8 @@ It implements a cloud-native platform stack including:
 ## Repository Structure
 
 - `clusters/` – Flux bootstrap and cluster configuration
-- `infrastructure/base/` – Core platform components (networking, IAM, observability, storage, policies)
-- `infrastructure/<cluster>/` – Per-cluster overlay: component selection, secrets and patches
+- `infrastructure/base/` – What all clusters share per component (networking, IAM, observability, storage, policies)
+- `infrastructure/<cluster>/` – Per-cluster overlay: one folder per component with its version, cluster-specific values and secrets
 - `tenants/base/`, `tenants/<cluster>/` – Application workloads and namespaces, same pattern
 - `docs/adr/` – Architecture Decision Records
 
@@ -97,6 +97,10 @@ Significant decisions are documented as [Architecture Decision Records](https://
 | ADR | Decision | Layer |
 |-----|----------|-------|
 | [ADR-0001](docs/adr/0001-cloudnativepg-as-postgresql-standard.md) | CloudNativePG is the standard for PostgreSQL | Platform |
+| [ADR-0002](docs/adr/0002-flux-operator-with-pinned-version.md) | Flux is managed by the Flux Operator, pinned to an exact version | Platform |
+| [ADR-0003](docs/adr/0003-base-and-cluster-folders.md) | One repository and branch, with a base and one folder per cluster | Platform |
+| [ADR-0004](docs/adr/0004-weekly-updates-staging-first.md) | Weekly updates, merged into staging first | Platform |
+| [ADR-0005](docs/adr/0005-one-sops-key-per-cluster.md) | Each cluster has its own SOPS key | Platform |
 
 ## Related Projects
 
