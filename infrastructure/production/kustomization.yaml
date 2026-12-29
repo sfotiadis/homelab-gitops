@@ -2,34 +2,33 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-
   - ../base/ceph
-  - ../base/cert-manager
-  - ../base/cilium
-  - ../base/cloudnative-pg
-  - ../base/coredns
   - ../base/flagger
-  - ../base/flux-operator
   - ../base/homer
   - ../base/karma
   - ../base/kyverno
-  - ../base/local-path-provisioner
   - ../base/loki
   - ../base/maintenance
   - ../base/rabbitmq
   - ../base/tenant-access
   - ../base/trivy-operator
-  - ../base/valkey-operator
   - ../base/vexr
   - ca-download
+  - cert-manager
+  - cilium
+  - cloudnative-pg
   - cluster-issuer
+  - coredns
   - external-dns
+  - flux-operator
   - gateway-api
   - gitea
   - harbor
   - keycloak
   - kube-prometheus-stack
+  - local-path-provisioner
   - metallb
   - renovate
   - telegraf
   - test
+  - valkey-operator

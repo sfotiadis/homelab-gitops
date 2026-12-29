@@ -5,6 +5,14 @@ metadata:
   name: cloudnative-pg
   namespace: cnpg-system
 spec:
+  chart:
+    spec:
+      chart: cloudnative-pg
+      version: "0.30.0"
+      sourceRef:
+        kind: HelmRepository
+        name: cnpg
+        namespace: flux-system
   values:
     replicaCount: 1
     # No Prometheus and Grafana in staging yet

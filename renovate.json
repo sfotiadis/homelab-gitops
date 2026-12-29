@@ -3,6 +3,13 @@
   "extends": [
     "config:recommended"
   ],
+  "description": "Once a week (the hourly job's 6:00 run on Thursday): staging and production PRs get the same versions and keep them until the next Thursday, so staging can be tested before production is merged",
+  "timezone": "Europe/Berlin",
+  "schedule": ["* 6 * * 4"],
+  "updateNotScheduled": false,
+  "prHourlyLimit": 0,
+  "prConcurrentLimit": 0,
+  "labels": ["production"],
   "flux": {
     "fileMatch": ["(^|/).*\\.ya?ml$"]
   },
@@ -77,6 +84,13 @@
       "matchDepNames": ["cilium"],
       "separateMinorPatch": true,
       "separateMultipleMinor": true
+    },
+    {
+      "description": "Staging gets its own PRs with its own label; everything else is production",
+      "matchFileNames": ["infrastructure/staging/**", "clusters/staging/**"],
+      "labels": ["staging"],
+      "additionalBranchPrefix": "staging-",
+      "commitMessageSuffix": "(staging)"
     }
   ]
 }

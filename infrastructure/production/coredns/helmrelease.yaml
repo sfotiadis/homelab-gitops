@@ -1,0 +1,16 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: coredns
+  namespace: kube-system
+spec:
+  chart:
+    spec:
+      chart: coredns
+      # image tag follows the chart's appVersion, so Renovate bumps both
+      version: "1.50.10"
+      sourceRef:
+        kind: HelmRepository
+        name: coredns
+        namespace: flux-system

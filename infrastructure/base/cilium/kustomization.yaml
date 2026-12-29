@@ -3,5 +3,4 @@ kind: Kustomization
 resources:
   - helmrelease_cilium.yaml
   - helmrepository_cilium.yaml
-  - httproute.yaml
   - policies

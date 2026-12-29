@@ -9,15 +9,6 @@ metadata:
 spec:
   interval: 30m
   releaseName: coredns
-  chart:
-    spec:
-      chart: coredns
-      # image tag follows the chart's appVersion, so Renovate bumps both
-      version: 1.50.10
-      sourceRef:
-        kind: HelmRepository
-        name: coredns
-        namespace: flux-system
   # Takes over the resources kubeadm created (Flux takes ownership by default).
   # kubeadm must not manage the addon anymore: kubeadm-config has dns.disabled: true
   values:

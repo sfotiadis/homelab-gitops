@@ -10,13 +10,5 @@ spec:
     crds: CreateReplace
   upgrade:
     crds: CreateReplace
-  chart:
-    spec:
-      chart: valkey-operator
-      version: "0.10.1"
-      sourceRef:
-        kind: HelmRepository
-        name: valkey
-        namespace: flux-system
   values:
     installCRDs: true

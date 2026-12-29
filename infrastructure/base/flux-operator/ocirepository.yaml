@@ -6,9 +6,6 @@ metadata:
   namespace: flux-system
 spec:
   interval: 1h
-  url: oci://ghcr.io/controlplaneio-fluxcd/charts/flux-operator
   layerSelector:
     mediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
     operation: copy
-  ref:
-    tag: "0.65.0"
