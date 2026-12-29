@@ -1,0 +1,40 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: flux-operator-https
+  namespace: flux-system
+spec:
+  parentRefs:
+    - name: crulabs-gateway
+      sectionName: websecure
+      namespace: gateway-system
+  hostnames:
+    - flux.crulabs.intern
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: flux-operator
+          port: 9080
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: flux-operator-http
+  namespace: flux-system
+spec:
+  parentRefs:
+    - name: crulabs-gateway
+      sectionName: web
+      namespace: gateway-system
+  hostnames:
+    - flux.crulabs.intern
+  rules:
+    - filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            statusCode: 301

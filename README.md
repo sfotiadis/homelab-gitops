@@ -50,6 +50,7 @@ It implements a cloud-native platform stack including:
 | Component | Purpose |
 |----------|--------|
 | Flux CD | GitOps continuous delivery and cluster reconciliation |
+| Flux Operator | Lifecycle management of the Flux controllers |
 | Kubernetes | Container orchestration platform |
 | CoreDNS | Cluster DNS |
 | Cilium | eBPF-based networking and network security |

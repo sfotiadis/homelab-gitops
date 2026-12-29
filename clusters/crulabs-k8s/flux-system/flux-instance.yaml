@@ -1,0 +1,46 @@
+---
+apiVersion: fluxcd.controlplane.io/v1
+kind: FluxInstance
+metadata:
+  name: flux
+  namespace: flux-system
+  annotations:
+    # Deleting the FluxInstance uninstalls Flux, so never prune it.
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  distribution:
+    # Pinned to an exact version: Flux is only upgraded by merging a Renovate PR.
+    # A new Flux minor requires an operator release that supports it.
+    # renovate: datasource=github-releases depName=fluxcd/flux2 extractVersion=^v(?<version>.*)$
+    version: "2.10.2"
+    registry: ghcr.io/fluxcd
+    # Provides new Flux patch versions without waiting for an operator release.
+    artifact: oci://ghcr.io/controlplaneio-fluxcd/flux-operator-manifests:latest
+  components:
+    - source-controller
+    - kustomize-controller
+    - helm-controller
+    - notification-controller
+  # spec.sync is omitted on purpose: the GitRepository and the root Kustomization
+  # (with SOPS decryption) are defined in gotk-sync.yaml.
+  kustomize:
+    patches:
+      # DefaultToRetryOnFailure: failed installs/upgrades are retried (default every
+      # 5m) instead of being rolled back or uninstalled, unless a HelmRelease sets
+      # its own strategy.
+      # CancelHealthCheckOnNewRevision: a new revision (e.g. a fix for a broken
+      # update) cancels the running health check instead of waiting for the timeout.
+      - patch: |
+          - op: add
+            path: /spec/template/spec/containers/0/args/-
+            value: --feature-gates=DefaultToRetryOnFailure=true,CancelHealthCheckOnNewRevision=true
+        target:
+          kind: Deployment
+          name: helm-controller
+      - patch: |
+          - op: add
+            path: /spec/template/spec/containers/0/args/-
+            value: --feature-gates=CancelHealthCheckOnNewRevision=true
+        target:
+          kind: Deployment
+          name: kustomize-controller

@@ -1,0 +1,28 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: flux-operator
+  namespace: flux-system
+  annotations:
+    # Uninstalling the operator must be a deliberate, manual step.
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  interval: 12h
+  # Must match the release name of the initial manual `helm install`, so that
+  # Flux adopts that release.
+  releaseName: flux-operator
+  install:
+    crds: CreateReplace
+  upgrade:
+    crds: CreateReplace
+  chartRef:
+    kind: OCIRepository
+    name: flux-operator
+  values:
+    # Status web UI, exposed by httproute.yaml. Without web.config.authentication
+    # it is read-only and does not show Secrets or ConfigMaps.
+    web:
+      enabled: true
+    serviceMonitor:
+      create: true

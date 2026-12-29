@@ -21,6 +21,14 @@
         "-\\s+name:\\s+(?<depName>[^\\s\"']+)\\s+newTag:\\s+[\"']?(?<currentValue>[^\\s\"']+)[\"']?"
       ],
       "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "Flux version in the FluxInstance (spec.distribution.version)",
+      "fileMatch": ["(^|/)flux-instance\\.ya?ml$"],
+      "matchStrings": [
+        "#\\s*renovate:\\s+datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)\\s+extractVersion=(?<extractVersion>\\S+)\\s+version:\\s+[\"']?(?<currentValue>[^\\s\"']+)[\"']?"
+      ]
     }
   ],
   "packageRules": [
@@ -55,9 +63,9 @@
       "groupName": "rabbitmq cluster-operator"
     },
     {
-      "description": "Flux: CLI release (regenerates gotk-components) and controller images are released together and move in one PR",
-      "matchPackageNames": ["fluxcd/flux2", "/^ghcr\\.io/fluxcd/[a-z-]+-controller$/"],
-      "groupName": "flux"
+      "description": "Flux: wait a week so that broken releases are noticed upstream first; a new minor also needs an operator release that supports it",
+      "matchDepNames": ["fluxcd/flux2"],
+      "minimumReleaseAge": "7 days"
     },
     {
       "description": "etcd-defrag: etcdctl must stay on the control plane's etcd minor (3.6); bump together with the cluster",

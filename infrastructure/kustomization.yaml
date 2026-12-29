@@ -10,6 +10,7 @@ resources:
    - cluster-issuer
    - external-dns
    - flagger
+   - flux-operator
    - gateway-api
    - gitea
    - harbor
