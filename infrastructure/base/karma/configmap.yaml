@@ -12,5 +12,11 @@ data:
           timeout: 20s
           readonly: false
           proxy: true
+        # NodePort of the Alertmanager in the staging cluster
+        - name: staging
+          uri: http://10.0.2.50:30903
+          timeout: 20s
+          readonly: false
+          proxy: true
     ui:
       multiGridLabel: severity

@@ -1,0 +1,54 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: kube-prometheus-stack
+  namespace: monitoring
+spec:
+  chart:
+    spec:
+      chart: kube-prometheus-stack
+      version: 96.13.0
+      sourceRef:
+        kind: HelmRepository
+        name: prometheus-community
+        namespace: flux-system
+  values:
+    # Shown in the production Grafana, which uses this Prometheus as a data source
+    grafana:
+      enabled: false
+    # Its alerts are shown in the production Karma
+    alertmanager:
+      service:
+        type: NodePort
+        nodePort: 30903
+    # Talos does not expose the etcd metrics by default
+    kubeEtcd:
+      enabled: false
+
+    prometheus:
+      service:
+        # No Gateway API and MetalLB in staging yet
+        type: NodePort
+        nodePort: 30090
+      prometheusSpec:
+        externalLabels:
+          cluster: staging
+        retention: 2d
+        retentionSize: 4GB
+        resources:
+          requests:
+            cpu: 100m
+            memory: 512Mi
+          limits:
+            memory: 1536Mi
+        storageSpec:
+          # Talos: the kubelet cannot create a subPath in the local-path directory
+          disableMountSubPath: true
+          volumeClaimTemplate:
+            spec:
+              storageClassName: local-path
+              accessModes: ["ReadWriteOnce"]
+              resources:
+                requests:
+                  storage: 5Gi

@@ -15,7 +15,7 @@ spec:
         namespace: flux-system
   values:
     replicaCount: 1
-    # No Prometheus and Grafana in staging yet
+    # Needs the CRDs of kube-prometheus-stack: enable once it runs in staging
     monitoring:
       podMonitorEnabled: false
       grafanaDashboard:

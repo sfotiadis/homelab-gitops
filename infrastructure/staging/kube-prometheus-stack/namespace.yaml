@@ -1,0 +1,9 @@
+---
+# Talos enforces the "baseline" Pod Security level by default, but the
+# node-exporter needs host namespaces and hostPath volumes.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: monitoring
+  labels:
+    pod-security.kubernetes.io/enforce: privileged

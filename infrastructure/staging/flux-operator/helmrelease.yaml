@@ -6,6 +6,6 @@ metadata:
   namespace: flux-system
 spec:
   values:
-    # No Prometheus in staging yet
+    # Needs the CRDs of kube-prometheus-stack: enable once it runs in staging
     serviceMonitor:
       create: false

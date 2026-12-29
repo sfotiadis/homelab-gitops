@@ -1,0 +1,140 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: kube-prometheus-stack
+  namespace: monitoring
+spec:
+  dependsOn:
+  - name: grafana-postgres
+  chart:
+    spec:
+      chart: kube-prometheus-stack
+      version: 96.13.0
+      sourceRef:
+        kind: HelmRepository
+        name: prometheus-community
+        namespace: flux-system
+  values:
+    grafana:
+      enabled: true
+      admin:
+        existingSecret: grafana
+        userKey: admin-user
+        passwordKey: admin-password
+      defaultDashboardsEnabled: true
+      ingress:
+        enabled: false
+      envFromSecret: grafana
+      extraVolumes:
+        - name: ca-cert
+          configMap:
+            name: crulabs-ca-cert
+      extraVolumeMounts:
+        - name: ca-cert
+          mountPath: /etc/ssl/certs/crulabs-ca.crt
+          subPath: ca.crt
+          readOnly: true
+      grafana.ini:
+        server:
+          root_url: https://grafana.crulabs.intern
+        auth.generic_oauth:
+          enabled: true
+          name: Keycloak
+          allow_sign_up: true
+          auto_login: false
+          client_id: $__env{CLIENT_ID}
+          client_secret: $__env{CLIENT_SECRET}
+          scopes: openid email profile
+          email_attribute_path: email
+          login_attribute_path: preferred_username
+          name_attribute_path: full_name
+          groups_attribute_path: groups
+          id_token_attribute_name: preferred_username
+          use_pkce: true
+          auth_url: https://keycloak.crulabs.intern/auth/realms/crulabs/protocol/openid-connect/auth
+          token_url: https://keycloak.crulabs.intern/auth/realms/crulabs/protocol/openid-connect/token
+          api_url: https://keycloak.crulabs.intern/auth/realms/crulabs/protocol/openid-connect/userinfo
+          role_attribute_path: contains(groups[*], 'Admin') && 'Admin' || contains(groups[*], 'Editor') && 'Editor' || 'Viewer'
+          skip_org_role_sync: false
+          tls_skip_verify_insecure: false
+          tls_client_ca: /etc/ssl/certs/crulabs-ca.crt
+          allow_assign_grafana_admin: true
+        database:
+          type: postgres
+          host: grafana-postgres-rw.monitoring.svc.cluster.local
+          port: 5432
+          name: grafana
+          user: $__env{username}
+          password: $__env{password}
+          
+      sidecar:
+        dashboards:
+          enabled: true
+          label: grafana_dashboard
+          folder: /var/lib/grafana/dashboards/custom
+        datasources:
+          enabled: true
+          label: grafana_datasource
+      additionalDataSources:
+        - name: Loki
+          type: loki
+          access: proxy
+          url: http://loki-gateway.loki.svc.cluster.local
+          jsonData:
+            maxLines: 1000
+          isDefault: false
+          editable: true
+        # NodePort of the Prometheus in the staging cluster
+        - name: Prometheus Staging
+          uid: prometheus-staging
+          type: prometheus
+          access: proxy
+          url: http://10.0.2.50:30090
+          isDefault: false
+          editable: false
+
+    prometheus:
+      prometheusSpec:
+        storageSpec:
+          volumeClaimTemplate:
+            spec:
+              storageClassName: local-path
+              accessModes: ["ReadWriteOnce"]
+              resources:
+                requests:
+                  storage: 25Gi
+        retention: 30d
+        retentionSize: 24GB
+        additionalScrapeConfigs:
+          - job_name: 'node-exporter'
+            honor_labels: true
+            kubernetes_sd_configs:
+              - role: pod
+            relabel_configs:
+              - source_labels: [__meta_kubernetes_pod_label_app_kubernetes_io_name]
+                action: keep
+                regex: prometheus-node-exporter
+              - source_labels: [__meta_kubernetes_pod_node_name]
+                target_label: node
+              - source_labels: [__address__]
+                target_label: instance
+            metric_relabel_configs:
+              - source_labels: [__name__]
+                action: drop
+                regex: node_uname_info
+
+    alertmanager:
+      config:
+        route:
+          routes:
+          - receiver: "null"
+            matchers:
+              - alertname = "Watchdog"
+          - receiver: "null"
+            matchers:
+            - alertname =~ "Vexr.*"
+            group_by: [namespace, workload, priority]
+            group_wait: 1m
+            group_interval: 15m
+            repeat_interval: 24h
