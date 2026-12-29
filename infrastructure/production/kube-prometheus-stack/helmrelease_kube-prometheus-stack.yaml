@@ -90,7 +90,7 @@ spec:
           uid: prometheus-staging
           type: prometheus
           access: proxy
-          url: http://10.0.2.50:30090
+          url: http://10.0.2.50:30080
           isDefault: false
           editable: false
 

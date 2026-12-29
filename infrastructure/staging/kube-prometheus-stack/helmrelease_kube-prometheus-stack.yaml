@@ -21,16 +21,17 @@ spec:
     alertmanager:
       service:
         type: NodePort
-        nodePort: 30903
+        nodePort: 30081
     # Talos does not expose the etcd metrics by default
     kubeEtcd:
       enabled: false
 
     prometheus:
       service:
-        # No Gateway API and MetalLB in staging yet
+        # No Gateway API and MetalLB in staging yet. Fixed node ports must be
+        # below 30086: Kubernetes assigns random ones from the range above.
         type: NodePort
-        nodePort: 30090
+        nodePort: 30080
       prometheusSpec:
         externalLabels:
           cluster: staging
