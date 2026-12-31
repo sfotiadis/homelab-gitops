@@ -69,6 +69,7 @@ It implements a cloud-native platform stack including:
 | Rook-Ceph | Distributed storage and S3-compatible object storage |
 | Local Path Provisioner | Local persistent volume provisioning |
 | Prometheus | Metrics collection and alerting |
+| metrics-server | Metrics API for `kubectl top` and autoscaling |
 | Grafana | Metrics visualization and dashboards |
 | Loki | Log aggregation |
 | Alloy | Log collection for Loki |

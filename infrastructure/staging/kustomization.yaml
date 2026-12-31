@@ -12,4 +12,5 @@ resources:
   - flux-operator
   - kube-prometheus-stack
   - local-path-provisioner
+  - metrics-server
   - valkey-operator
