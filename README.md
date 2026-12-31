@@ -70,6 +70,7 @@ It implements a cloud-native platform stack including:
 | Local Path Provisioner | Local persistent volume provisioning |
 | Prometheus | Metrics collection and alerting |
 | metrics-server | Metrics API for `kubectl top` and autoscaling |
+| Proxmox VE Exporter | Proxmox host metrics and alerts |
 | Grafana | Metrics visualization and dashboards |
 | Loki | Log aggregation |
 | Alloy | Log collection for Loki |

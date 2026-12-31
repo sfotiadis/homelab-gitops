@@ -1,0 +1,22 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: pve-exporter
+  namespace: pve-exporter
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: pve-exporter
+  endpoints:
+    - port: http
+      path: /pve
+      params:
+        target: ["pve.crulabs.intern"]
+        cluster: ["1"]
+        node: ["1"]
+      interval: 1m
+      scrapeTimeout: 30s
+      relabelings:
+        - targetLabel: instance
+          replacement: pve

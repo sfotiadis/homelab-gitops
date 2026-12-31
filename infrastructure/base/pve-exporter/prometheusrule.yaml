@@ -1,0 +1,54 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: pve-alerts
+  namespace: pve-exporter
+spec:
+  groups:
+    - name: pve
+      rules:
+        - alert: PveExporterDown
+          expr: up{job="pve-exporter"} == 0 or absent(up{job="pve-exporter"})
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Proxmox metrics missing"
+            description: "The Proxmox exporter or the Proxmox API has not been reachable for 10 minutes."
+
+        - alert: PveThinPoolFillingUp
+          expr: 100 * pve_disk_usage_bytes{id=~"storage/.+/local-lvm"} / pve_disk_size_bytes{id=~"storage/.+/local-lvm"} > 75
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Proxmox thin pool is filling up"
+            description: "{{ $labels.id }} is {{ $value | printf \"%.0f\" }}% full. Check discard/fstrim in the VMs."
+
+        - alert: PveThinPoolAlmostFull
+          expr: 100 * pve_disk_usage_bytes{id=~"storage/.+/local-lvm"} / pve_disk_size_bytes{id=~"storage/.+/local-lvm"} > 85
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Proxmox thin pool is almost full"
+            description: "{{ $labels.id }} is {{ $value | printf \"%.0f\" }}% full. All VMs get write errors when it is full."
+
+        - alert: PveStorageAlmostFull
+          expr: 100 * pve_disk_usage_bytes{id=~"storage/.+",id!~"storage/.+/local-lvm"} / pve_disk_size_bytes{id=~"storage/.+",id!~"storage/.+/local-lvm"} > 90
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Proxmox storage is almost full"
+            description: "{{ $labels.id }} is {{ $value | printf \"%.0f\" }}% full."
+
+        - alert: PveHostMemoryHigh
+          expr: 100 * pve_memory_usage_bytes{id=~"node/.+"} / pve_memory_size_bytes{id=~"node/.+"} > 90
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Proxmox host is running out of memory"
+            description: "{{ $labels.id }} uses {{ $value | printf \"%.0f\" }}% of its memory."

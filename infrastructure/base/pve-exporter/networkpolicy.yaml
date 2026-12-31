@@ -1,0 +1,25 @@
+---
+# The exporter sends its token to any host given in the "target" URL parameter
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: pve-exporter
+  namespace: pve-exporter
+spec:
+  endpointSelector: {}
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: monitoring
+            app.kubernetes.io/name: prometheus
+      toPorts:
+        - ports:
+            - port: "9221"
+              protocol: TCP
+  egress:
+    - toCIDR:
+        - 192.168.34.46/32
+      toPorts:
+        - ports:
+            - port: "8006"
+              protocol: TCP

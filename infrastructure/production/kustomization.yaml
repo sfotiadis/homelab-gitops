@@ -28,6 +28,7 @@ resources:
   - local-path-provisioner
   - metallb
   - metrics-server
+  - pve-exporter
   - renovate
   - telegraf
   - valkey-operator
