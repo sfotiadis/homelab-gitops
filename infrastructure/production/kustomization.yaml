@@ -28,6 +28,7 @@ resources:
   - kube-prometheus-stack
   - local-path-provisioner
   - metallb
+  - metrics-server
   - renovate
   - telegraf
   - test
