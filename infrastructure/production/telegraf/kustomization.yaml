@@ -3,6 +3,4 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - ../../base/telegraf
-  # - fritzbox/secret.enc.yaml
-  # - proxmox/secret.enc.yaml
   - shelly/secret.enc.yaml
