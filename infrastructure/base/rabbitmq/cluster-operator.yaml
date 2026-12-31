@@ -23,6 +23,14 @@ spec:
   path: ./config/default
   prune: true
   wait: true
+  patches:
+  - target:
+      kind: Deployment
+      name: rabbitmq-cluster-operator
+    patch: |
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/requests/memory
+        value: 128Mi
   images:
   - name: ghcr.io/rabbitmq/cluster-operator
     newTag: "2.23.3"

@@ -68,7 +68,8 @@ spec:
         osd:
           requests:
             cpu: 250m
-            memory: 512Mi
+            memory: 2Gi
+          # Rook derives osd_memory_target from this: raising it raises the usage
           limits:
             memory: 2Gi
 

@@ -26,6 +26,12 @@ spec:
       ingress:
         enabled: false
       envFromSecret: grafana
+      resources:
+        requests:
+          cpu: 50m
+          memory: 1Gi
+        limits:
+          memory: 2Gi
       extraVolumes:
         - name: ca-cert
           configMap:
@@ -106,6 +112,13 @@ spec:
                   storage: 25Gi
         retention: 30d
         retentionSize: 24GB
+        resources:
+          requests:
+            cpu: 100m
+            memory: 2Gi
+          # headroom for the WAL replay after a restart
+          limits:
+            memory: 4Gi
         additionalScrapeConfigs:
           - job_name: 'node-exporter'
             honor_labels: true

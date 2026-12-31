@@ -80,6 +80,15 @@ spec:
         addr: valkey.harbor.svc.cluster.local:6379
         existingSecret: valkey-users
 
+    trivy:
+      resources:
+        requests:
+          cpu: 200m
+          memory: 128Mi
+        limits:
+          cpu: 1
+          memory: 1Gi
+
     trace:
       enabled: false
 
