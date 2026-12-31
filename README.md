@@ -41,7 +41,7 @@ It implements a cloud-native platform stack including:
 - Vulnerability scanning and exposure-aware prioritization
 - Automated dependency updates with Renovate
 - Scheduled cluster maintenance (etcd defragmentation)
-- Self-hosted Git and container registry infrastructure
+- Self-hosted Git infrastructure
 - Messaging and in-memory data services
 - Infrastructure and IoT telemetry collection
 
@@ -77,7 +77,6 @@ It implements a cloud-native platform stack including:
 | Flagger | Progressive delivery and canary deployments |
 | RabbitMQ | Message broker |
 | Valkey | In-memory data store |
-| Harbor | Container image registry |
 | Gitea | Self-hosted Git service |
 | Homer | Homelab service dashboard |
 | Karma | Alert dashboard |

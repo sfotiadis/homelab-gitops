@@ -23,7 +23,6 @@ resources:
   - flux-operator
   - gateway-api
   - gitea
-  - harbor
   - keycloak
   - kube-prometheus-stack
   - local-path-provisioner

@@ -9,9 +9,6 @@ generatorOptions:
   labels:
     vexr.io/vex: "true"
 configMapGenerator:
-  - name: vex-harbor
-    files:
-      - vex-harbor.json
   - name: vex-loki-gateway
     files:
       - vex-loki-gateway.json
