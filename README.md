@@ -57,7 +57,7 @@ It implements a cloud-native platform stack including:
 | Gateway API | Modern ingress and traffic management API |
 | Traefik | Gateway API controller |
 | MetalLB | LoadBalancer implementation |
-| cert-manager | TLS certificate automation |
+| cert-manager | TLS certificates from Let's Encrypt (DNS-01 via Cloudflare) |
 | external-dns | Automated DNS record management |
 | Keycloak | Centralized identity and access management |
 | Kyverno | Kubernetes policy enforcement and validation |
@@ -71,6 +71,7 @@ It implements a cloud-native platform stack including:
 | Prometheus | Metrics collection and alerting |
 | metrics-server | Metrics API for `kubectl top` and autoscaling |
 | Proxmox VE Exporter | Proxmox host metrics and alerts |
+| Alertmanager | Alert routing and Telegram notifications |
 | Grafana | Metrics visualization and dashboards |
 | Loki | Log aggregation |
 | Alloy | Log collection for Loki |
