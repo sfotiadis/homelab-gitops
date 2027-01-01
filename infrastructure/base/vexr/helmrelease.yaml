@@ -32,10 +32,12 @@ spec:
       exposure:
         gateways:
           mode: private
+          public: [gateway-system/external]
         ingresses:
           mode: private
         loadBalancers:
           mode: private
+          public: [gateway-system/traefik-external]
         nodePort: network
         hostNetwork: network
 
