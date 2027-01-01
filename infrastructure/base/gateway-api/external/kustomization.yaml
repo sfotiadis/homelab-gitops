@@ -4,3 +4,4 @@ resources:
   - helmrelease.yaml
   - gateway.yaml
   - networkpolicy.yaml
+  - rbac.yaml

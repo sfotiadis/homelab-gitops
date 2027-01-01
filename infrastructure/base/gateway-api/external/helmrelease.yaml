@@ -32,6 +32,14 @@ spec:
       kubernetesGateway:
         enabled: true
         gatewayClass: traefik-external
+        # every namespace here needs the RoleBinding traefik-external-namespace
+        namespaces:
+          - gateway-system
+          - whoami
+
+    # see rbac.yaml
+    rbac:
+      enabled: false
 
     service:
       annotations:
