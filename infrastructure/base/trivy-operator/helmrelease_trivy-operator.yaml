@@ -18,6 +18,9 @@ spec:
   upgrade:
     crds: CreateReplace
   values:
+    # no jobs, CronJobs are still scanned
+    targetWorkloads: "pod,replicaset,replicationcontroller,statefulset,daemonset,cronjob"
+
     operator:
       # central Trivy server (StatefulSet) holds the vulnerability DB once;
       # scan jobs run as clients instead of each downloading the DB
