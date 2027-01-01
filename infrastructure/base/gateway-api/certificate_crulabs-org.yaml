@@ -1,0 +1,13 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: crulabs-org-tls
+  namespace: gateway-system
+spec:
+  secretName: crulabs-org-tls
+  issuerRef:
+    name: letsencrypt-staging
+    kind: ClusterIssuer
+  dnsNames:
+  - "crulabs.org"
+  - "*.crulabs.org"

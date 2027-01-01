@@ -5,3 +5,4 @@ namespace: cert-manager
 resources:
   - ../../base/cluster-issuer
   - crulabs-tls.enc.yaml
+  - secret_cloudflare.enc.yaml

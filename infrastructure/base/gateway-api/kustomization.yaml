@@ -9,4 +9,5 @@ resources:
   - gateway_crulabs.yaml
   - gateway_public.yaml
   - certificate.yaml
+  - certificate_crulabs-org.yaml
   - referencegrant_batch.yaml
