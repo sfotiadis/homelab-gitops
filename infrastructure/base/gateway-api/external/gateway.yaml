@@ -10,6 +10,9 @@ kind: Gateway
 metadata:
   name: external
   namespace: gateway-system
+  annotations:
+    # public IP, maintained by hand in Cloudflare
+    public-dns.crulabs.org/target: wan.crulabs.org
 spec:
   gatewayClassName: traefik-external
   listeners:

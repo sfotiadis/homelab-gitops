@@ -5,8 +5,10 @@ resources:
   - ../../base/external-dns
   - external-dns-config.enc.yaml
   - external-dns-tsig.enc.yaml
+  - external-dns-cloudflare.enc.yaml
 patches:
   - path: patch_helmrelease.yaml
+  - path: patch_helmrelease_cloudflare.yaml
   - target:
       kind: HelmRelease
       name: external-dns

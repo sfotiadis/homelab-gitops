@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: external-dns-cloudflare
+    namespace: external-dns
+type: Opaque
+stringData:
+    api-token: ENC[AES256_GCM,data:fSBcodPjpwmPdUjmQa6vud37XpZbF9xffC2IbZrKN6hXRALjfo3bhHBsVqJWioYREkcxjvc=,iv:neOgV3G6XqdwuTcEtdb/1Ld1ZNcAuD8f9+wdtL6QBxc=,tag:VghJBVfjOkmajS38aR96rw==,type:str]
+sops:
+    encrypted_regex: ^(data|stringData|addresses)$
+    lastmodified: "2027-01-01T18:58:27Z"
+    mac: ENC[AES256_GCM,data:9KP7e3WtVtMkzr6S4ODmUhXvnW2ciAnNE8BOghNzack4WmbdVU73KMBudibDB9Jik5qqfHai5jQAc9MNp2MKrHBjP2gWGDf/ik1AffjJlr/XfU4EzjPf6vSffD0lcGu3tw2kc+qfAZLNrHtSTstAgmRrriBh9dzM0ocps1YeIL4=,iv:fb2wmuFC27tVEyay1W1ggQMzVe54NDmKz4suQjRgZKY=,tag:tZiuynswZIpqRhFQ023fgQ==,type:str]
+    pgp:
+        - created_at: "2027-01-01T18:58:27Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hQIMA0FBPlwYR03bARAArMSS7kegghzE+5IlOVXW2snQvL6j2IEKR//btIY79unT
+            C5aFTa+wqek7DmdgT1IJI6pBxxlamjUmTcETK01NXjCL+yv54Sk4szySlY2AeDDq
+            QBL6cvzV8XMNJ9cST2+wcNv1FDf5xlqYuJF/1RpGPHTBZ7/G+m2B9N7J0dBNizng
+            qdigb2bhdPcZ8qUuYpfGUcZFTPuYuYGlKvq9Y3pnURG9Irm4a90dbzf4YVXBQ3lO
+            Ni5Bvg3XO3yTfAMkFXpMUkBg3YE0wX83KPvosn8fK0ar+RN9UYa/LRgdpCHq4qpc
+            k+4uwWs9L2XtDKDE1gPGkHZUgoWlyYOV6nB6FnGt+sj9E7i7f3f0VorLKnqP5Gi9
+            VQhOIax4ujlrjAF97S/czsdbzirBowqji5q3F4zYWRX4MCbmFiaI2/FM7b7MhcSz
+            P2VXwsquQEsGNjfgzgPRIhjT9ZYgSHWXZUBSzbr2sNOMYiQfMxQD7+eo8lLJLqJt
+            u9GWALws4qMePa08YXPSSuTQjIFQmK2zxvIjPAaT2DTRSNvxkuTCGaWUx0qh7h6w
+            IA1EqyKpglT3I0hoVP6CPNlyNktECGrcopxgiqfuFepE9bMam92rtMcqK0F88XJ8
+            KWOprttctju5TkTtPqseUjGoBho7kIpRv97uBUIYO19h+fstqN1LuO/dW+2aozLU
+            aAEJAhC8mZ1iJxo9ncxC/IK/wEwGS3pFdkWsZ6UZ8HBuR7J+WRhzzZgSs2m9yiFW
+            bCMPr38myNZqfVR1SdMUo9rNBQf7rhIo83qQe8BcQWc4gzlmY9EaXaC5Wf+/FExI
+            qy7LHmeOjw/w
+            =ALqU
+            -----END PGP MESSAGE-----
+          fp: 2F45BC42327907C5B833A93041413E5C18474DDB
+    version: 3.13.3

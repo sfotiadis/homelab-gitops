@@ -1,0 +1,12 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: external-dns-cloudflare
+  namespace: external-dns
+spec:
+  values:
+    domainFilters:
+      - "crulabs.org"
+    # Never change: external-dns only manages records carrying this owner ID.
+    txtOwnerId: "crulabs-k8s-public"
