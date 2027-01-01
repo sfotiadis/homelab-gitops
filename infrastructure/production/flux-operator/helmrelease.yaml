@@ -8,3 +8,24 @@ spec:
   values:
     serviceMonitor:
       create: true
+    web:
+      config:
+        baseURL: https://flux.crulabs.org
+        authentication:
+          type: OAuth2
+          oauth2:
+            provider: OIDC
+            issuerURL: https://keycloak.crulabs.org/auth/realms/crulabs
+            clientID: flux-web
+            autoLogin: true
+            # Keycloak has no "groups" scope and rejects the default list
+            scopes: [openid, profile, email]
+            # The prefix keeps Keycloak groups apart from built-in ones like system:masters
+            impersonation:
+              username: "'keycloak:' + claims.preferred_username"
+              groups: "['keycloak:users'] + (has(claims.groups) ? claims.groups.map(g, 'keycloak:group:' + g) : [])"
+  valuesFrom:
+    - kind: Secret
+      name: flux-web-client
+      valuesKey: client-secret
+      targetPath: web.config.authentication.oauth2.clientSecret

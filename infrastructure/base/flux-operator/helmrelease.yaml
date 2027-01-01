@@ -20,7 +20,7 @@ spec:
     kind: OCIRepository
     name: flux-operator
   values:
-    # Status web UI, exposed in production by its httproute.yaml. Without web.config.authentication
-    # it is read-only and does not show Secrets or ConfigMaps.
+    # Status web UI, exposed in production with a Keycloak login. Without web.config.authentication
+    # it is read-only.
     web:
       enabled: true
