@@ -12,7 +12,7 @@ spec:
     - port: http
       path: /pve
       params:
-        target: ["pve.crulabs.intern"]
+        target: ["pve.crulabs.org"]
         cluster: ["1"]
         node: ["1"]
       interval: 1m

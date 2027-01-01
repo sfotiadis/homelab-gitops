@@ -23,7 +23,7 @@ spec:
       hostAliases:
         - ip: 192.168.34.46
           hostnames:
-            - pve.crulabs.intern
+            - pve.crulabs.org
       securityContext:
         runAsNonRoot: true
         runAsUser: 101
@@ -48,8 +48,6 @@ spec:
                   key: token
             - name: PVE_VERIFY_SSL
               value: "true"
-            - name: REQUESTS_CA_BUNDLE
-              value: /etc/pve-ca/ca.crt
           readinessProbe:
             httpGet:
               path: /
@@ -71,14 +69,8 @@ spec:
             capabilities:
               drop: ["ALL"]
           volumeMounts:
-            - name: ca-cert
-              mountPath: /etc/pve-ca
-              readOnly: true
             - name: tmp
               mountPath: /tmp
       volumes:
-        - name: ca-cert
-          configMap:
-            name: pve-ca-cert
         - name: tmp
           emptyDir: {}
