@@ -7,6 +7,7 @@ resources:
   - configmap_ca-cert.yaml
   - helmrelease_postgres.yaml
   - httproute.yaml
+  - secret_alertmanager-telegram.enc.yaml
   - secret_grafana.enc.yaml
 patches:
   - path: helmrelease_kube-prometheus-stack.yaml

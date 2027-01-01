@@ -138,8 +138,14 @@ spec:
                 regex: node_uname_info
 
     alertmanager:
+      alertmanagerSpec:
+        # mounted at /etc/alertmanager/secrets/alertmanager-telegram
+        secrets:
+          - alertmanager-telegram
       config:
         route:
+          receiver: "null"
+          group_by: [alertname, namespace]
           routes:
           - receiver: "null"
             matchers:
@@ -151,3 +157,30 @@ spec:
             group_wait: 1m
             group_interval: 15m
             repeat_interval: 24h
+          - receiver: telegram
+            matchers:
+              - severity = "critical"
+            repeat_interval: 4h
+          - receiver: telegram-silent
+            matchers:
+              - severity = "warning"
+            group_wait: 5m
+            group_interval: 15m
+            repeat_interval: 24h
+        receivers:
+          - name: "null"
+          - name: telegram
+            telegram_configs:
+              - &telegram
+                bot_token_file: /etc/alertmanager/secrets/alertmanager-telegram/bot-token
+                chat_id_file: /etc/alertmanager/secrets/alertmanager-telegram/chat-id
+                message: |
+                  {{ if eq .Status "firing" }}{{ if eq .CommonLabels.severity "critical" }}🔴{{ else }}🟡{{ end }}{{ else }}✅ Resolved:{{ end }} <b>{{ .GroupLabels.alertname }}</b>{{ with .GroupLabels.namespace }} ({{ . }}){{ end }}
+                  {{- range $i, $a := .Alerts }}{{ if lt $i 5 }}
+                  • {{ or $a.Annotations.summary $a.Annotations.description $a.Annotations.message }}{{ end }}{{ end }}
+                  {{- if gt (len .Alerts) 5 }}
+                  {{ len .Alerts }} alerts in total{{ end }}
+          - name: telegram-silent
+            telegram_configs:
+              - <<: *telegram
+                disable_notifications: true
