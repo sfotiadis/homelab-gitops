@@ -1,4 +1,4 @@
-# infrastructure/gateway-api/gateway-api-crds.yaml
+# infrastructure/base/gateway-api/crds.yaml
 # Gateway API standard channel CRDs (+ safe-upgrades ValidatingAdmissionPolicy),
 # equivalent to the release's standard-install.yaml.
 # Traefik's Gateway provider requires a minimum CRD version - check the traefik

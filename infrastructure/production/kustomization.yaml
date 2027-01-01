@@ -13,7 +13,6 @@ resources:
   - ../base/tenant-access
   - ../base/trivy-operator
   - ../base/vexr
-  - ca-download
   - cert-manager
   - cilium
   - cloudnative-pg

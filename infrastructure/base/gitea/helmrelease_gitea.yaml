@@ -86,23 +86,12 @@ spec:
         queue:
           TYPE: redis
 
-    extraVolumes:
-      - name: ca-cert
-        configMap:
-          name: crulabs-ca-cert
-
-    extraContainerVolumeMounts:
-      - name: ca-cert
-        mountPath: /etc/ssl/certs/crulabs-ca.pem
-        subPath: ca.pem
-        readOnly: true
-
     oauth:
       - name: keycloak
         provider: openidConnect
         active: true
         synchronizeUsers: true
-        autoDiscoverURL: "https://keycloak.crulabs.intern/auth/realms/crulabs/.well-known/openid-configuration"
+        autoDiscoverURL: "https://keycloak.crulabs.org/auth/realms/crulabs/.well-known/openid-configuration"
         groupClaimName: "groups"
         adminGroup: "gitea-admin"
         existingSecret: gitea-oauth-secret

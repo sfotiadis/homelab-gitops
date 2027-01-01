@@ -8,6 +8,4 @@ resources:
   - helmrelease_gitea.yaml
   - helmrelease_valkey.yaml
   - obc.yaml
-  - httproute.yaml
   - httproute_internal.yaml
-  - configmap_ca-cert.yaml

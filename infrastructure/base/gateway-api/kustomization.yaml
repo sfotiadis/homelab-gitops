@@ -2,14 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - namespace.yaml
-  - gateway-api-crds.yaml
-  - helmrepository_traefik.yaml
-  - helmrelease_traefik.yaml
-  - helmrelease_traefik-internal.yaml
-  - gatewayclass.yaml
-  - gateway_crulabs.yaml
-  - gateway_internal.yaml
-  - gateway_public.yaml
-  - certificate.yaml
+  - crds.yaml
   - certificate_crulabs-org.yaml
-  - referencegrant_batch.yaml
+  - helmrepository_traefik.yaml
+  - internal

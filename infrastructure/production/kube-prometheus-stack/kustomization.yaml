@@ -5,7 +5,6 @@ resources:
   - ../../base/kube-prometheus-stack
   - alerts
   - helmrelease_postgres.yaml
-  - httproute.yaml
   - httproute_internal.yaml
   - secret_alertmanager-telegram.enc.yaml
   - secret_grafana.enc.yaml

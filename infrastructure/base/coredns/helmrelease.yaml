@@ -80,10 +80,7 @@ spec:
               ttl 30
           - name: hosts
             configBlock: |-
-              10.0.2.30 gitea.crulabs.intern
-              10.0.2.30 keycloak.crulabs.intern
               10.0.2.31 keycloak.crulabs.org
-              10.0.2.30 ceph.crulabs.intern
               fallthrough
           - name: prometheus
             parameters: 0.0.0.0:9153
