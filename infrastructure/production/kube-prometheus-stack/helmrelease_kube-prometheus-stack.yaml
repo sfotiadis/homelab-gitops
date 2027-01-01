@@ -99,6 +99,17 @@ spec:
           url: http://10.0.2.50:30080
           isDefault: false
           editable: false
+        # NodePort of the Alertmanager in the staging cluster
+        - name: Alertmanager Staging
+          uid: alertmanager-staging
+          type: alertmanager
+          access: proxy
+          url: http://10.0.2.50:30081
+          jsonData:
+            implementation: prometheus
+            handleGrafanaManagedAlerts: false
+          isDefault: false
+          editable: false
 
     prometheus:
       prometheusSpec:
