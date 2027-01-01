@@ -48,6 +48,11 @@ spec:
         enabled: true
         serviceMonitor:
           enabled: true
+          relabelings:
+            # the finished helm test pod matches the service selector too
+            - sourceLabels: [__meta_kubernetes_pod_annotation_helm_sh_hook]
+              regex: .+
+              action: drop
       additionalConfigFromEnvs:
         - name: GITEA__DATABASE__PASSWD
           valueFrom:
