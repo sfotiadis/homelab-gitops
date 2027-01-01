@@ -7,3 +7,10 @@ resources:
   - external-dns-tsig.enc.yaml
 patches:
   - path: patch_helmrelease.yaml
+  - target:
+      kind: HelmRelease
+      name: external-dns
+    patch: |
+      - op: add
+        path: /spec/values/extraArgs/-
+        value: --rfc2136-zone=crulabs.org

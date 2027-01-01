@@ -6,7 +6,7 @@ metadata:
 spec:
   secretName: crulabs-org-tls
   issuerRef:
-    name: letsencrypt-staging
+    name: letsencrypt
     kind: ClusterIssuer
   dnsNames:
   - "crulabs.org"

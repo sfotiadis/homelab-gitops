@@ -8,5 +8,6 @@ spec:
   values:
     domainFilters:
       - "crulabs.intern"
+      - "crulabs.org"
     # Never change: external-dns only manages records carrying this owner ID.
     txtOwnerId: "crulabs-k8s"
