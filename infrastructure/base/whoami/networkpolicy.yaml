@@ -1,0 +1,19 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: whoami
+  namespace: whoami
+spec:
+  endpointSelector: {}
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: gateway-system
+            app.kubernetes.io/instance: traefik-external-gateway-system
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+  # no outgoing connections
+  egress:
+    - {}
