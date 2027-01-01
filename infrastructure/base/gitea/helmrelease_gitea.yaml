@@ -71,8 +71,8 @@ spec:
               key: queue_conn_str
       config:
         server:
-          DOMAIN: "gitea.crulabs.intern"
-          ROOT_URL: "https://gitea.crulabs.intern"
+          DOMAIN: "gitea.crulabs.org"
+          ROOT_URL: "https://gitea.crulabs.org"
           LANDING_PAGE: login
         database:
           DB_TYPE: postgres
