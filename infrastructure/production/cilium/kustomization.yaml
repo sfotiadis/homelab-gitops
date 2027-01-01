@@ -4,5 +4,6 @@ kind: Kustomization
 resources:
   - ../../base/cilium
   - httproute.yaml
+  - httproute_internal.yaml
 patches:
   - path: helmrelease_cilium.yaml

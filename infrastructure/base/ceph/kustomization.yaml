@@ -4,5 +4,6 @@ resources:
   - namespace.yaml
   - helmrepository_rook-release.yaml
   - httproute.yaml
+  - httproute_internal.yaml
   - helmrelease_rook-ceph.yaml
   - helmrelease_rook-ceph-cluster.yaml

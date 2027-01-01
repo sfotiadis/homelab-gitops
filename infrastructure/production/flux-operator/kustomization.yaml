@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
   - ../../base/flux-operator
   - httproute.yaml
+  - httproute_internal.yaml
 patches:
   - path: ocirepository.yaml
   - path: helmrelease.yaml

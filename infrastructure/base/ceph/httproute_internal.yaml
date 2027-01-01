@@ -1,0 +1,15 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: ceph-dashboard-internal
+  namespace: rook-ceph
+spec:
+  parentRefs:
+    - name: internal
+      namespace: gateway-system
+  hostnames:
+    - ceph.crulabs.org
+  rules:
+    - backendRefs:
+        - name: rook-ceph-mgr-dashboard
+          port: 7000
