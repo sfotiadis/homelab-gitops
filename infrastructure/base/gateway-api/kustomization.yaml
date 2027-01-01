@@ -6,3 +6,4 @@ resources:
   - certificate_crulabs-org.yaml
   - helmrepository_traefik.yaml
   - internal
+  - external
