@@ -32,15 +32,6 @@ spec:
           memory: 1Gi
         limits:
           memory: 2Gi
-      extraVolumes:
-        - name: ca-cert
-          configMap:
-            name: crulabs-ca-cert
-      extraVolumeMounts:
-        - name: ca-cert
-          mountPath: /etc/ssl/certs/crulabs-ca.crt
-          subPath: ca.crt
-          readOnly: true
       grafana.ini:
         server:
           root_url: https://grafana.crulabs.org
@@ -58,13 +49,12 @@ spec:
           groups_attribute_path: groups
           id_token_attribute_name: preferred_username
           use_pkce: true
-          auth_url: https://keycloak.crulabs.intern/auth/realms/crulabs/protocol/openid-connect/auth
-          token_url: https://keycloak.crulabs.intern/auth/realms/crulabs/protocol/openid-connect/token
-          api_url: https://keycloak.crulabs.intern/auth/realms/crulabs/protocol/openid-connect/userinfo
+          auth_url: https://keycloak.crulabs.org/auth/realms/crulabs/protocol/openid-connect/auth
+          token_url: https://keycloak.crulabs.org/auth/realms/crulabs/protocol/openid-connect/token
+          api_url: https://keycloak.crulabs.org/auth/realms/crulabs/protocol/openid-connect/userinfo
           role_attribute_path: contains(groups[*], 'Admin') && 'Admin' || contains(groups[*], 'Editor') && 'Editor' || 'Viewer'
           skip_org_role_sync: false
           tls_skip_verify_insecure: false
-          tls_client_ca: /etc/ssl/certs/crulabs-ca.crt
           allow_assign_grafana_admin: true
         database:
           type: postgres

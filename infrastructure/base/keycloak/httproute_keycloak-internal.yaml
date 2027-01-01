@@ -11,13 +11,11 @@ spec:
   hostnames:
   - "keycloak.crulabs.intern"
   rules:
-  - matches:
-    - path:
-        type: PathPrefix
-        value: /
-    backendRefs:
-    - name: keycloak-keycloakx-http
-      port: 80
+  - filters:
+    - type: RequestRedirect
+      requestRedirect:
+        scheme: https
+        hostname: keycloak.crulabs.org
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute

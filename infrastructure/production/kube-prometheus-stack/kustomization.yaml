@@ -4,7 +4,6 @@ kind: Kustomization
 resources:
   - ../../base/kube-prometheus-stack
   - alerts
-  - configmap_ca-cert.yaml
   - helmrelease_postgres.yaml
   - httproute.yaml
   - httproute_internal.yaml
