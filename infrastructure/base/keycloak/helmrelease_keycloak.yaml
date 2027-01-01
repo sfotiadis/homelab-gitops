@@ -28,7 +28,7 @@ spec:
       - "/opt/keycloak/bin/kc.sh"
       - "start"
       - "--http-port=8080"
-      - "--hostname=keycloak.crulabs.intern"
+      - "--hostname=keycloak.crulabs.org"
       - "--hostname-strict=false"
       - "--proxy-headers=xforwarded"
 

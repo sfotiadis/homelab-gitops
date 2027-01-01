@@ -6,5 +6,6 @@ resources:
   - helmrelease_postgres.yaml
   - helmrelease_keycloak.yaml
  # - httproute_keycloak-public.yaml
+  - httproute_internal.yaml
   - httproute_keycloak-internal.yaml
   - obc.yaml
