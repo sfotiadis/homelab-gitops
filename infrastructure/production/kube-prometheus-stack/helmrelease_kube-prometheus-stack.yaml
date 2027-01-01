@@ -43,7 +43,7 @@ spec:
           readOnly: true
       grafana.ini:
         server:
-          root_url: https://grafana.crulabs.intern
+          root_url: https://grafana.crulabs.org
         auth.generic_oauth:
           enabled: true
           name: Keycloak

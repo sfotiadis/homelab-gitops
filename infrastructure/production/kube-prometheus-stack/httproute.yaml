@@ -11,13 +11,12 @@ spec:
   hostnames:
   - "grafana.crulabs.intern"
   rules:
-  - matches:
-    - path:
-        type: PathPrefix
-        value: /
-    backendRefs:
-    - name: kube-prometheus-stack-grafana
-      port: 80
+  # The login only works on the hostname in root_url
+  - filters:
+    - type: RequestRedirect
+      requestRedirect:
+        scheme: https
+        hostname: grafana.crulabs.org
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
